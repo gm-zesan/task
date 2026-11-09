@@ -99,10 +99,3 @@ All accounts share the default password: **`password`**
 4. **Anti-AI Slop Premium Design**:
     - Built with Instrument Sans typography, clean 1px border geometry, monochromatic contrast, and editorial product framing inspired by Linear, SSENSE, and Shopify Plus.
 
----
-
-## 📮 Submission Details
-
-- **Assessment**: Small E-commerce Management
-- **Deadline**: 11 Nov, 2026
-- **Submission Email**: `career@csnbangladesh.com`
