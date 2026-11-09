@@ -1,12 +1,6 @@
 import { Head, Link, useForm } from '@inertiajs/react';
 import { useState } from 'react';
-import {
-    ArrowLeft,
-    RotateCcw,
-    Save,
-    Store,
-    ExternalLink,
-} from 'lucide-react';
+import { ArrowLeft, RotateCcw, Save, Store, ExternalLink } from 'lucide-react';
 import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
 import { Label } from '@/components/ui/label';

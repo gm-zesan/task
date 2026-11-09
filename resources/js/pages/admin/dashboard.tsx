@@ -1,11 +1,5 @@
 import { Head, Link } from '@inertiajs/react';
-import {
-    Store,
-    Boxes,
-    Users,
-    Package,
-    CheckCircle2,
-} from 'lucide-react';
+import { Store, Boxes, Users, Package, CheckCircle2 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import AdminLayout from '@/layouts/admin-layout';

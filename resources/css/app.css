@@ -155,7 +155,8 @@
 }
 
 @keyframes heroGlowPulse {
-    0%, 100% {
+    0%,
+    100% {
         opacity: 0.35;
         transform: scale(1);
     }

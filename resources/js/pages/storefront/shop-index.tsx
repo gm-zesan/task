@@ -1,11 +1,6 @@
 import { Head, Link, router } from '@inertiajs/react';
 import { useState } from 'react';
-import {
-    Store,
-    Search,
-    ArrowRight,
-    Package,
-} from 'lucide-react';
+import { Store, Search, ArrowRight, Package } from 'lucide-react';
 import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
 import StorefrontLayout from '@/layouts/storefront-layout';
@@ -46,19 +41,19 @@ export default function ShopIndex({
             <Head title="Verified Independent Shops — Shared Catalog" />
 
             {/* Premium Editorial Hero Banner with Transparent Header Integration & Smooth Ambient Animation */}
-            <div className="relative flex min-h-[500px] sm:min-h-[560px] items-center justify-center overflow-hidden border-b border-border bg-zinc-950 pb-14 pt-24 sm:pt-36 sm:pb-20">
+            <div className="relative flex min-h-[500px] items-center justify-center overflow-hidden border-b border-border bg-zinc-950 pt-24 pb-14 sm:min-h-[560px] sm:pt-36 sm:pb-20">
                 {/* Background Hero Image with Slow Ken Burns Zoom Animation - Lighter Opacity */}
                 <div className="absolute inset-0 z-0 overflow-hidden">
                     <img
                         src="https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?w=2400&auto=format&fit=crop&q=90"
                         alt="Architectural Minimalist Showroom"
-                        className="h-full w-full object-cover object-center opacity-60 animate-hero-zoom select-none pointer-events-none"
+                        className="animate-hero-zoom pointer-events-none h-full w-full object-cover object-center opacity-60 select-none"
                     />
 
                     {/* Ambient Soft Glow Mesh Spheres */}
-                    <div className="absolute -top-24 -left-24 h-96 w-96 rounded-full bg-emerald-500/15 blur-3xl animate-hero-glow pointer-events-none" />
+                    <div className="animate-hero-glow pointer-events-none absolute -top-24 -left-24 h-96 w-96 rounded-full bg-emerald-500/15 blur-3xl" />
                     <div
-                        className="absolute -bottom-24 -right-24 h-[420px] w-[420px] rounded-full bg-indigo-500/15 blur-3xl animate-hero-glow pointer-events-none"
+                        className="animate-hero-glow pointer-events-none absolute -right-24 -bottom-24 h-[420px] w-[420px] rounded-full bg-indigo-500/15 blur-3xl"
                         style={{ animationDelay: '4s' }}
                     />
 
@@ -70,13 +65,13 @@ export default function ShopIndex({
                 {/* Hero Foreground Content */}
                 <div className="relative z-10 mx-auto max-w-4xl space-y-6 px-4 py-8 text-center sm:px-6 sm:py-12 lg:px-8">
                     {/* Editorial Main Title */}
-                    <h1 className="mx-auto max-w-3xl text-3xl leading-[1.12] font-bold tracking-tight text-white sm:text-5xl lg:text-6xl drop-shadow-sm">
+                    <h1 className="mx-auto max-w-3xl text-3xl leading-[1.12] font-bold tracking-tight text-white drop-shadow-sm sm:text-5xl lg:text-6xl">
                         Curated independent storefronts sharing a unified
                         catalog.
                     </h1>
 
                     {/* Subtitle */}
-                    <p className="mx-auto max-w-2xl text-sm leading-relaxed font-normal text-zinc-200 sm:text-base drop-shadow-xs">
+                    <p className="mx-auto max-w-2xl text-sm leading-relaxed font-normal text-zinc-200 drop-shadow-xs sm:text-base">
                         Every merchant curates from our global master catalog
                         with bespoke pricing, distinct photography, and
                         personalized marketing—with strict customer isolation.

@@ -42,12 +42,12 @@ export default function StorefrontLayout({
             <header
                 className={`${
                     transparentHeader
-                        ? 'fixed top-0 left-0 right-0 z-50'
+                        ? 'fixed top-0 right-0 left-0 z-50'
                         : 'sticky top-0 z-40'
                 } w-full transition-all duration-300 ${
                     isTransparent
-                        ? 'bg-transparent border-b border-white/10'
-                        : 'bg-background/90 backdrop-blur-md border-b border-border shadow-xs'
+                        ? 'border-b border-white/10 bg-transparent'
+                        : 'border-b border-border bg-background/90 shadow-xs backdrop-blur-md'
                 }`}
             >
                 <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
@@ -57,22 +57,32 @@ export default function StorefrontLayout({
                             href="/shops"
                             className="group flex items-center gap-2"
                         >
-                            <div className={`flex h-8 w-8 items-center justify-center rounded-lg text-sm font-bold tracking-widest transition-transform group-hover:scale-105 ${
-                                isTransparent
-                                    ? 'bg-white text-zinc-950 shadow-md'
-                                    : 'bg-zinc-900 text-zinc-50 dark:bg-zinc-100 dark:text-zinc-900'
-                            }`}>
+                            <div
+                                className={`flex h-8 w-8 items-center justify-center rounded-lg text-sm font-bold tracking-widest transition-transform group-hover:scale-105 ${
+                                    isTransparent
+                                        ? 'bg-white text-zinc-950 shadow-md'
+                                        : 'bg-zinc-900 text-zinc-50 dark:bg-zinc-100 dark:text-zinc-900'
+                                }`}
+                            >
                                 K
                             </div>
                             <div className="flex flex-col">
-                                <span className={`text-sm font-semibold tracking-tight transition-colors ${
-                                    isTransparent ? 'text-white' : 'text-foreground'
-                                }`}>
+                                <span
+                                    className={`text-sm font-semibold tracking-tight transition-colors ${
+                                        isTransparent
+                                            ? 'text-white'
+                                            : 'text-foreground'
+                                    }`}
+                                >
                                     KURA STORE
                                 </span>
-                                <span className={`-mt-0.5 font-mono text-[10px] tracking-wider uppercase transition-colors ${
-                                    isTransparent ? 'text-zinc-300' : 'text-muted-foreground'
-                                }`}>
+                                <span
+                                    className={`-mt-0.5 font-mono text-[10px] tracking-wider uppercase transition-colors ${
+                                        isTransparent
+                                            ? 'text-zinc-300'
+                                            : 'text-muted-foreground'
+                                    }`}
+                                >
                                     Shared Catalog Hub
                                 </span>
                             </div>
@@ -80,17 +90,21 @@ export default function StorefrontLayout({
 
                         {/* Breadcrumb Context if inside a specific shop */}
                         {currentShopName && (
-                            <div className={`hidden items-center gap-2 border-l pl-4 text-xs transition-colors md:flex ${
-                                isTransparent
-                                    ? 'border-white/20 text-zinc-300'
-                                    : 'border-border text-muted-foreground'
-                            }`}>
+                            <div
+                                className={`hidden items-center gap-2 border-l pl-4 text-xs transition-colors md:flex ${
+                                    isTransparent
+                                        ? 'border-white/20 text-zinc-300'
+                                        : 'border-border text-muted-foreground'
+                                }`}
+                            >
                                 <span>Browsing</span>
                                 <ArrowRight className="h-3 w-3 opacity-60" />
                                 <Link
                                     href={`/shops/${currentShopSlug}`}
                                     className={`font-medium hover:underline ${
-                                        isTransparent ? 'text-white' : 'text-foreground'
+                                        isTransparent
+                                            ? 'text-white'
+                                            : 'text-foreground'
                                     }`}
                                 >
                                     {currentShopName}
@@ -107,7 +121,7 @@ export default function StorefrontLayout({
                             size="sm"
                             className={`gap-1.5 text-xs font-medium transition-colors ${
                                 isTransparent
-                                    ? 'text-zinc-200 hover:text-white hover:bg-white/10'
+                                    ? 'text-zinc-200 hover:bg-white/10 hover:text-white'
                                     : 'text-foreground hover:bg-muted'
                             }`}
                         >
@@ -118,9 +132,13 @@ export default function StorefrontLayout({
                         </Button>
 
                         {user ? (
-                            <div className={`flex items-center gap-2 border-l pl-2 ${
-                                isTransparent ? 'border-white/20' : 'border-border'
-                            }`}>
+                            <div
+                                className={`flex items-center gap-2 border-l pl-2 ${
+                                    isTransparent
+                                        ? 'border-white/20'
+                                        : 'border-border'
+                                }`}
+                            >
                                 {user.role === 'admin' && (
                                     <Button
                                         asChild
@@ -128,7 +146,7 @@ export default function StorefrontLayout({
                                         variant="outline"
                                         className={`gap-1.5 text-xs transition-colors ${
                                             isTransparent
-                                                ? 'bg-white/15 text-white border-white/25 hover:bg-white/25'
+                                                ? 'border-white/25 bg-white/15 text-white hover:bg-white/25'
                                                 : 'bg-zinc-900 text-white hover:bg-zinc-800 dark:bg-zinc-100 dark:text-zinc-900'
                                         }`}
                                     >
@@ -146,7 +164,7 @@ export default function StorefrontLayout({
                                         variant="outline"
                                         className={`gap-1.5 text-xs transition-colors ${
                                             isTransparent
-                                                ? 'bg-white/15 text-white border-white/25 hover:bg-white/25'
+                                                ? 'border-white/25 bg-white/15 text-white hover:bg-white/25'
                                                 : 'bg-zinc-900 text-white hover:bg-zinc-800 dark:bg-zinc-100 dark:text-zinc-900'
                                         }`}
                                     >
@@ -157,22 +175,26 @@ export default function StorefrontLayout({
                                     </Button>
                                 )}
 
-                                <div className={`hidden items-center gap-1.5 rounded-md px-2.5 py-1 text-xs font-medium sm:flex ${
-                                    isTransparent
-                                        ? 'bg-white/10 text-zinc-200 border border-white/15'
-                                        : 'bg-muted/50 text-muted-foreground border border-border'
-                                }`}>
+                                <div
+                                    className={`hidden items-center gap-1.5 rounded-md px-2.5 py-1 text-xs font-medium sm:flex ${
+                                        isTransparent
+                                            ? 'border border-white/15 bg-white/10 text-zinc-200'
+                                            : 'border border-border bg-muted/50 text-muted-foreground'
+                                    }`}
+                                >
                                     <UserCircle className="h-3.5 w-3.5" />
                                     <span>
                                         {user.name
                                             ? user.name.split(' ')[0]
                                             : 'User'}
                                     </span>
-                                    <span className={`rounded px-1 font-mono text-[10px] uppercase border ${
-                                        isTransparent
-                                            ? 'bg-white/20 border-white/30 text-white'
-                                            : 'bg-background border-border'
-                                    }`}>
+                                    <span
+                                        className={`rounded border px-1 font-mono text-[10px] uppercase ${
+                                            isTransparent
+                                                ? 'border-white/30 bg-white/20 text-white'
+                                                : 'border-border bg-background'
+                                        }`}
+                                    >
                                         {user.role}
                                     </span>
                                 </div>
@@ -182,7 +204,7 @@ export default function StorefrontLayout({
                                     size="sm"
                                     className={`px-2 text-xs transition-colors ${
                                         isTransparent
-                                            ? 'text-zinc-300 hover:text-red-400 hover:bg-white/10'
+                                            ? 'text-zinc-300 hover:bg-white/10 hover:text-red-400'
                                             : 'text-muted-foreground hover:text-destructive'
                                     }`}
                                     onClick={() => router.post('/logout')}
@@ -193,16 +215,20 @@ export default function StorefrontLayout({
                                 </Button>
                             </div>
                         ) : (
-                            <div className={`flex items-center gap-2 border-l pl-2 ${
-                                isTransparent ? 'border-white/20' : 'border-border'
-                            }`}>
+                            <div
+                                className={`flex items-center gap-2 border-l pl-2 ${
+                                    isTransparent
+                                        ? 'border-white/20'
+                                        : 'border-border'
+                                }`}
+                            >
                                 <Button
                                     asChild
                                     variant="ghost"
                                     size="sm"
                                     className={`text-xs font-medium transition-colors ${
                                         isTransparent
-                                            ? 'text-zinc-200 hover:text-white hover:bg-white/10'
+                                            ? 'text-zinc-200 hover:bg-white/10 hover:text-white'
                                             : 'text-foreground hover:bg-muted'
                                     }`}
                                 >

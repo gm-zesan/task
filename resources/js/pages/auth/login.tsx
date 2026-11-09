@@ -7,9 +7,7 @@ import { Checkbox } from '@/components/ui/checkbox';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Spinner } from '@/components/ui/spinner';
-/* @chisel-registration */
 import { register } from '@/routes';
-/* @end-chisel-registration */
 import { store } from '@/routes/login';
 
 type Props = {
@@ -53,7 +51,8 @@ export default function Login({ status }: Props) {
                         className="flex items-center justify-between rounded-lg border border-zinc-200/90 bg-white/90 px-2.5 py-1.5 text-left text-zinc-700 shadow-2xs transition-colors hover:border-zinc-300 hover:bg-zinc-50 hover:text-zinc-950"
                     >
                         <span>
-                            👑 <strong className="text-zinc-900">Admin:</strong> admin@ecommerce.test
+                            👑 <strong className="text-zinc-900">Admin:</strong>{' '}
+                            admin@ecommerce.test
                         </span>
                         <span className="font-sans text-[10px] font-semibold text-emerald-600">
                             Click to Fill
@@ -66,7 +65,10 @@ export default function Login({ status }: Props) {
                         className="flex items-center justify-between rounded-lg border border-zinc-200/90 bg-white/90 px-2.5 py-1.5 text-left text-zinc-700 shadow-2xs transition-colors hover:border-zinc-300 hover:bg-zinc-50 hover:text-zinc-950"
                     >
                         <span>
-                            🏪 <strong className="text-zinc-900">Lumina Owner:</strong>{' '}
+                            🏪{' '}
+                            <strong className="text-zinc-900">
+                                Lumina Owner:
+                            </strong>{' '}
                             owner1@ecommerce.test
                         </span>
                         <span className="font-sans text-[10px] font-semibold text-indigo-600">
@@ -80,7 +82,10 @@ export default function Login({ status }: Props) {
                         className="flex items-center justify-between rounded-lg border border-zinc-200/90 bg-white/90 px-2.5 py-1.5 text-left text-zinc-700 shadow-2xs transition-colors hover:border-zinc-300 hover:bg-zinc-50 hover:text-zinc-950"
                     >
                         <span>
-                            🏺 <strong className="text-zinc-900">Artisan Owner:</strong>{' '}
+                            🏺{' '}
+                            <strong className="text-zinc-900">
+                                Artisan Owner:
+                            </strong>{' '}
                             owner2@ecommerce.test
                         </span>
                         <span className="font-sans text-[10px] font-semibold text-indigo-600">
@@ -99,7 +104,10 @@ export default function Login({ status }: Props) {
                     <>
                         <div className="grid gap-6">
                             <div className="grid gap-2">
-                                <Label htmlFor="email" className="text-zinc-700 font-medium">
+                                <Label
+                                    htmlFor="email"
+                                    className="font-medium text-zinc-700"
+                                >
                                     Email address
                                 </Label>
                                 <Input
@@ -117,7 +125,10 @@ export default function Login({ status }: Props) {
                             </div>
 
                             <div className="grid gap-2">
-                                <Label htmlFor="password" className="text-zinc-700 font-medium">
+                                <Label
+                                    htmlFor="password"
+                                    className="font-medium text-zinc-700"
+                                >
                                     Password
                                 </Label>
                                 <PasswordInput
@@ -139,31 +150,38 @@ export default function Login({ status }: Props) {
                                     tabIndex={3}
                                     className="border-zinc-300 data-[state=checked]:bg-zinc-900 data-[state=checked]:text-white"
                                 />
-                                <Label htmlFor="remember" className="text-sm font-normal text-zinc-600 cursor-pointer">
+                                <Label
+                                    htmlFor="remember"
+                                    className="cursor-pointer text-sm font-normal text-zinc-600"
+                                >
                                     Remember me
                                 </Label>
                             </div>
 
                             <Button
                                 type="submit"
-                                className="mt-2 w-full bg-zinc-950 font-semibold text-white hover:bg-zinc-800 shadow-sm"
+                                className="mt-2 w-full bg-zinc-950 font-semibold text-white shadow-sm hover:bg-zinc-800"
                                 tabIndex={4}
                                 disabled={processing}
                                 data-test="login-button"
                             >
-                                {processing && <Spinner className="text-white" />}
+                                {processing && (
+                                    <Spinner className="text-white" />
+                                )}
                                 Log in
                             </Button>
                         </div>
 
-                        {/* @chisel-registration */}
                         <div className="text-center text-sm text-zinc-500">
                             Don't have an account?{' '}
-                            <TextLink href={register()} tabIndex={5} className="font-medium text-zinc-950 hover:underline">
+                            <TextLink
+                                href={register()}
+                                tabIndex={5}
+                                className="font-medium text-zinc-950 hover:underline"
+                            >
                                 Sign up
                             </TextLink>
                         </div>
-                        {/* @end-chisel-registration */}
                     </>
                 )}
             </Form>

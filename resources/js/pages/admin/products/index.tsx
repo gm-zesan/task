@@ -1,17 +1,6 @@
 import { Head, router, useForm } from '@inertiajs/react';
 import { useState } from 'react';
-import {
-    Boxes,
-    Search,
-    Plus,
-    Edit3,
-    Trash2,
-    CheckCircle2,
-    XCircle,
-    User,
-    X,
-    Sparkles,
-} from 'lucide-react';
+import { Search, Plus, Edit3, Trash2, User, X } from 'lucide-react';
 import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';

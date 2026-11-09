@@ -27,7 +27,10 @@ export default function Register({ passwordRules }: Props) {
                     <>
                         <div className="grid gap-6">
                             <div className="grid gap-2">
-                                <Label htmlFor="name" className="text-zinc-700 font-medium">
+                                <Label
+                                    htmlFor="name"
+                                    className="font-medium text-zinc-700"
+                                >
                                     Name
                                 </Label>
                                 <Input
@@ -48,7 +51,10 @@ export default function Register({ passwordRules }: Props) {
                             </div>
 
                             <div className="grid gap-2">
-                                <Label htmlFor="email" className="text-zinc-700 font-medium">
+                                <Label
+                                    htmlFor="email"
+                                    className="font-medium text-zinc-700"
+                                >
                                     Email address
                                 </Label>
                                 <Input
@@ -65,7 +71,10 @@ export default function Register({ passwordRules }: Props) {
                             </div>
 
                             <div className="grid gap-2">
-                                <Label htmlFor="password" className="text-zinc-700 font-medium">
+                                <Label
+                                    htmlFor="password"
+                                    className="font-medium text-zinc-700"
+                                >
                                     Password
                                 </Label>
                                 <PasswordInput
@@ -82,7 +91,10 @@ export default function Register({ passwordRules }: Props) {
                             </div>
 
                             <div className="grid gap-2">
-                                <Label htmlFor="password_confirmation" className="text-zinc-700 font-medium">
+                                <Label
+                                    htmlFor="password_confirmation"
+                                    className="font-medium text-zinc-700"
+                                >
                                     Confirm password
                                 </Label>
                                 <PasswordInput
@@ -102,18 +114,24 @@ export default function Register({ passwordRules }: Props) {
 
                             <Button
                                 type="submit"
-                                className="mt-2 w-full bg-zinc-950 font-semibold text-white hover:bg-zinc-800 shadow-sm"
+                                className="mt-2 w-full bg-zinc-950 font-semibold text-white shadow-sm hover:bg-zinc-800"
                                 tabIndex={5}
                                 data-test="register-user-button"
                             >
-                                {processing && <Spinner className="text-white" />}
+                                {processing && (
+                                    <Spinner className="text-white" />
+                                )}
                                 Create account
                             </Button>
                         </div>
 
                         <div className="text-center text-sm text-zinc-500">
                             Already have an account?{' '}
-                            <TextLink href={login()} tabIndex={6} className="font-medium text-zinc-950 hover:underline">
+                            <TextLink
+                                href={login()}
+                                tabIndex={6}
+                                className="font-medium text-zinc-950 hover:underline"
+                            >
                                 Log in
                             </TextLink>
                         </div>

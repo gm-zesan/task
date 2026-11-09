@@ -1,6 +1,5 @@
 import { Link } from '@inertiajs/react';
-import { ArrowLeft } from 'lucide-react';
-import React from 'react';
+import type { ReactNode } from 'react';
 import { home } from '@/routes';
 
 export default function AuthLayout({
@@ -10,7 +9,7 @@ export default function AuthLayout({
 }: {
     title?: string;
     description?: string;
-    children: React.ReactNode;
+    children: ReactNode;
 }) {
     // Extract metadata from page component if defined on child (e.g. Login.layout = { title, description })
     const pageComponent = (children as any)?.type;
@@ -26,13 +25,13 @@ export default function AuthLayout({
                 <img
                     src="https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?w=2400&auto=format&fit=crop&q=90"
                     alt="Architectural Minimalist Background"
-                    className="h-full w-full object-cover object-center opacity-45 animate-hero-zoom"
+                    className="animate-hero-zoom h-full w-full object-cover object-center opacity-45"
                 />
 
                 {/* Ambient Soft Glow Mesh Spheres for Light Mode */}
-                <div className="absolute -top-32 -left-32 h-96 w-96 rounded-full bg-emerald-200/40 blur-3xl animate-hero-glow" />
+                <div className="animate-hero-glow absolute -top-32 -left-32 h-96 w-96 rounded-full bg-emerald-200/40 blur-3xl" />
                 <div
-                    className="absolute -bottom-32 -right-32 h-[420px] w-[420px] rounded-full bg-indigo-200/40 blur-3xl animate-hero-glow"
+                    className="animate-hero-glow absolute -right-32 -bottom-32 h-[420px] w-[420px] rounded-full bg-indigo-200/40 blur-3xl"
                     style={{ animationDelay: '4s' }}
                 />
 
@@ -41,10 +40,9 @@ export default function AuthLayout({
                 <div className="absolute inset-0 bg-radial-[at_center] from-white/40 via-slate-100/30 to-slate-200/50" />
             </div>
 
-
             {/* Centered Glassmorphic Card (Opacity 0.7 with Frosted Glass Effect) */}
-            <div className="relative z-10 w-full max-w-md my-8">
-                <div className="relative rounded-2xl border border-white/80 bg-white/70 p-6 shadow-[0_20px_50px_rgba(0,0,0,0.06)] backdrop-blur-2xl ring-1 ring-zinc-950/5 sm:p-8">
+            <div className="relative z-10 my-8 w-full max-w-md">
+                <div className="relative rounded-2xl border border-white/80 bg-white/70 p-6 shadow-[0_20px_50px_rgba(0,0,0,0.06)] ring-1 ring-zinc-950/5 backdrop-blur-2xl sm:p-8">
                     {/* Website Logo Header Inside the Card */}
                     <div className="mb-6 flex flex-col items-center text-center">
                         <Link

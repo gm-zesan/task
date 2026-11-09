@@ -2,6 +2,7 @@
 
 namespace Tests\Feature\Auth;
 
+use App\Enums\UserRole;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\RateLimiter;
@@ -34,7 +35,7 @@ class AuthenticationTest extends TestCase
 
     public function test_admin_is_redirected_to_admin_dashboard_after_login()
     {
-        $admin = User::factory()->create(['role' => \App\Enums\UserRole::ADMIN->value]);
+        $admin = User::factory()->create(['role' => UserRole::ADMIN->value]);
 
         $response = $this->post(route('login.store'), [
             'email' => $admin->email,
@@ -47,7 +48,7 @@ class AuthenticationTest extends TestCase
 
     public function test_shop_owner_is_redirected_to_merchant_dashboard_after_login()
     {
-        $owner = User::factory()->create(['role' => \App\Enums\UserRole::SHOP_OWNER->value]);
+        $owner = User::factory()->create(['role' => UserRole::SHOP_OWNER->value]);
 
         $response = $this->post(route('login.store'), [
             'email' => $owner->email,
@@ -58,7 +59,6 @@ class AuthenticationTest extends TestCase
         $response->assertRedirect(route('merchant.dashboard', absolute: false));
     }
 
-    /* @chisel-2fa */
     public function test_users_with_two_factor_enabled_are_redirected_to_two_factor_challenge()
     {
         $this->skipUnlessFortifyHas(Features::twoFactorAuthentication());
@@ -79,7 +79,6 @@ class AuthenticationTest extends TestCase
         $response->assertSessionHas('login.id', $user->id);
         $this->assertGuest();
     }
-    /* @end-chisel-2fa */
 
     public function test_users_can_not_authenticate_with_invalid_password()
     {
